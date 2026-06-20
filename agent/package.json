@@ -1,0 +1,24 @@
+{
+  "name": "pay-gate-agent",
+  "version": "0.1.0",
+  "description": "AI payment agent — LLM decision loop + x402 + on-chain receipts",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "dotenv": "^16.5.0",
+    "node-telegram-bot-api": "^0.66.0",
+    "openai": "^4.98.0",
+    "viem": "^2.21.54",
+    "x402-fetch": "^1.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.29",
+    "@types/node-telegram-bot-api": "^0.64.8",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  }
+}

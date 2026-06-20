@@ -1,0 +1,35 @@
+# .cursorrules — pay-gate
+
+## Project Context
+AI × Web3 hackathon project: an autonomous AI agent that evaluates payment signals via LLM,
+executes x402-protocol micropayments, records every decision on-chain (PaymentReceipt contract),
+and exposes a real-time dashboard over viem getLogs.
+
+Two independent packages (no monorepo, no pnpm workspace):
+- `agent/` — Node + TypeScript + tsx, runs locally
+- `web/`   — Next.js App Router (latest), deploys to Vercel
+
+## Tech Stack
+- Runtime:    Node 20+, TypeScript strict mode
+- Agent libs: openai (OpenAI-compatible client), viem, tsx
+- Web:        Next.js 15 App Router, Tailwind CSS v4, recharts, viem
+- Chain:      Base Sepolia (testnet only during development)
+- LLM:        DeepSeek via OpenAI-compatible API (model/baseURL/key from .env)
+
+## Style
+- All files: TypeScript strict, no `any` unless unavoidable and commented
+- Imports: ESM only (`"type": "module"` in package.json)
+- Error handling: every external call (HTTP / RPC / LLM) wrapped in try/catch;
+  retry once, then skip and `console.warn`. Process must never crash.
+- No databases: SQLite / Postgres / ORMs are banned. Persistence = on-chain events.
+- Comments: explain WHY, not WHAT. No line-by-line narration.
+- Formatting: 2-space indent, single quotes, trailing commas, semicolons
+
+## Autonomy — RED LINES (non-negotiable)
+1. **NEVER touch mainnet wallets.** All chain interactions use testnet (Base Sepolia).
+   Never generate, log, or transmit a private key that controls real funds.
+2. **NEVER commit .env files.** The .gitignore must always exclude `.env` and `*.env`.
+   If you need to add an env var, add it to `.env.example` only.
+3. Do not run `npm publish`, `git push --force`, or any destructive remote command
+   without explicit user confirmation.
+4. Do not call external paid APIs (LLM, RPC) in a tight loop without a rate-limit guard.
